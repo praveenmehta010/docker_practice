@@ -16,12 +16,12 @@ def get_db_connection():
 
 @app.get("/")
 def home():
-    return {"message": "FastAPI with MySQL is running! This msg is for CI & CD"}
+    return {"message": "FastAPI with MySQL is running! This msg is for CI & CD, testing health cheack and rollback"}
 
 
-@app.get("/health")
-def health():
-    return {"status": "healthy"}
+#@app.get("/health")
+#def health():
+#    return {"status": "unhealthy version"}
 
 
 @app.get("/students")
