@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+.git/
+
+Dockerfile_Single_Stage
+Dockerfile_Multistages_demo
