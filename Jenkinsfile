@@ -57,5 +57,26 @@ pipeline {
                 }
             }
         }
+	
+stage('Deploy') {
+    steps {
+        echo 'Deploying application to EC2...'
+
+        sh '''
+            ssh -i /var/lib/jenkins/.ssh/devOps_practice-key.pem \
+            -o StrictHostKeyChecking=accept-new \
+            ec2-user@15.206.93.83 \
+            "
+                sudo docker pull $IMAGE_NAME:$BUILD_NUMBER &&
+                (sudo docker rm -f fastapi-app || true) &&
+                sudo docker run -d \
+                    --name fastapi-app \
+                    -p 8000:8000 \
+                    $IMAGE_NAME:$BUILD_NUMBER
+            "
+        '''
+    }
+}
+
     }
 }
