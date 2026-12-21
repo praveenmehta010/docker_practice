@@ -4,3 +4,22 @@ venv/
 
 backend/__pycache__
 backend/venv
+
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash.log
+
+# Ansible
+*.retry
+inventory.ini
+vault-pass.txt
+.vault_pass
+
+# SSH keys and credentials
+*.pem
+*.key
