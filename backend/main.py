@@ -19,9 +19,9 @@ def home():
     return {"message": "FastAPI with MySQL is running! This msg is for CI & CD, testing health cheack and rollback"}
 
 
-#@app.get("/health")
-#def health():
-#    return {"status": "unhealthy version"}
+@app.get("/health")
+def health():
+    return {"status": "healthy version"}
 
 
 @app.get("/students")
